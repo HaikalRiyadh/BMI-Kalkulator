@@ -1,36 +1,33 @@
-function hitungBMI() {
-  const berat = parseFloat(document.getElementById("weight").value);
-  const tinggi = parseFloat(document.getElementById("height").value) / 100;
-  const gender = document.getElementById("gender").value;
-  const resultBox = document.getElementById("result");
-  const bmiValue = document.getElementById("bmi-value");
-  const bmiCategory = document.getElementById("bmi-category");
+function calculateBMI() {
+  const height = parseFloat(document.getElementById("height").value) / 100;
+  const weight = parseFloat(document.getElementById("weight").value);
+  const resultCard = document.getElementById("result");
+  const bmiValue = document.getElementById("bmiValue");
+  const bmiCategory = document.getElementById("bmiCategory");
 
-  if (!berat || !tinggi || !gender) {
-    alert("Mohon isi semua data dengan benar!");
+  if (!height || !weight) {
+    alert("Please enter valid height and weight.");
     return;
   }
 
-  const bmi = berat / (tinggi * tinggi);
-  let kategori = "";
-  let kelas = "";
+  const bmi = (weight / (height * height)).toFixed(1);
+  bmiValue.textContent = `Your BMI: ${bmi}`;
+
+  resultCard.className = "result-card"; // reset
 
   if (bmi < 18.5) {
-    kategori = "Kurus (Underweight)";
-    kelas = "underweight";
-  } else if (bmi < 24.9) {
-    kategori = "Ideal";
-    kelas = "normal";
-  } else if (bmi < 29.9) {
-    kategori = "Kelebihan Berat Badan (Overweight)";
-    kelas = "overweight";
+    bmiCategory.textContent = "Underweight";
+    resultCard.classList.add("underweight");
+  } else if (bmi >= 18.5 && bmi <= 24.9) {
+    bmiCategory.textContent = "Normal";
+    resultCard.classList.add("normal");
+  } else if (bmi >= 25 && bmi <= 29.9) {
+    bmiCategory.textContent = "Overweight";
+    resultCard.classList.add("overweight");
   } else {
-    kategori = "Obesitas";
-    kelas = "obese";
+    bmiCategory.textContent = "Obese";
+    resultCard.classList.add("obese");
   }
 
-  resultBox.style.display = "block";
-  resultBox.className = "result-card " + kelas;
-  bmiValue.textContent = bmi.toFixed(1);
-  bmiCategory.textContent = `Kategori: ${kategori}`;
+  resultCard.style.display = "block";
 }

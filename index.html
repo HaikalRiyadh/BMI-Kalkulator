@@ -1,64 +1,58 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BMI Calculator - Haikal Riyadh</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>BMI Calculator - Iboy</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="gradient-bg"></div>
-  
-  <main>
-    <div class="calculator-card">
-      <div class="header">
-        <i class="fas fa-heartbeat icon"></i>
-        <h1>Kalkulator BMI</h1>
-        <p>Cek Indeks Massa Tubuh Anda</p>
-      </div>
-      
-      <div class="form-group">
-        <label for="weight"><i class="fas fa-weight icon-input"></i> Berat Badan (kg)</label>
-        <input type="number" id="weight" placeholder="Contoh: 65" min="1" step="0.1">
-      </div>
-      
-      <div class="form-group">
-        <label for="height"><i class="fas fa-ruler-vertical icon-input"></i> Tinggi Badan (cm)</label>
-        <input type="number" id="height" placeholder="Contoh: 170" min="1" step="0.1">
-      </div>
-      
-      <div class="form-group">
-        <label for="gender"><i class="fas fa-venus-mars icon-input"></i> Jenis Kelamin</label>
-        <select id="gender" required>
-          <option value="" disabled selected>Pilih jenis kelamin</option>
-          <option value="male">Laki-laki</option>
-          <option value="female">Perempuan</option>
-        </select>
-      </div>
-      
-      <button class="calculate-btn" onclick="hitungBMI()">
-        <i class="fas fa-calculator"></i> Hitung BMI
-      </button>
-      <div id="result" class="result-card" style="display:none; margin-top: 20px;">
-  <h2>Hasil BMI Anda:</h2>
-  <p id="bmi-value" style="font-size: 1.5rem; font-weight: bold;"></p>
-  <p id="bmi-category"></p>
-</div>
+  <div class="calculator-card">
+    <div class="header">
+      <div class="icon">💪</div>
+      <h1>BMI Calculator</h1>
+      <p>Check your Body Mass Index</p>
+    </div>
 
-        </div>
-  </main>
+    <div class="form-group">
+      <label for="height">Height (cm)</label>
+      <input type="number" id="height" placeholder="Enter your height">
+    </div>
+
+    <div class="form-group">
+      <label for="weight">Weight (kg)</label>
+      <input type="number" id="weight" placeholder="Enter your weight">
+    </div>
+
+    <button class="calculate-btn" onclick="calculateBMI()">Calculate BMI</button>
+
+    <div id="result" class="result-card">
+      <div class="bmi-value" id="bmiValue"></div>
+      <div id="bmiCategory"></div>
+    </div>
+  </div>
+
+ <!-- FontAwesome CDN -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
 
   <footer>
-    <div class="footer-content">
-      <p>Made in <i class="fas fa-heart" style="color: #ff4757;"></i> by <strong>Haikal Riyadh</strong></p>
-      <div class="social-links">
-        <a href="https://instagram.com/riyaaadh_r" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://github.com/ib0y28" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://wa.me/6285210579025" target="_blank"><i class="fab fa-whatsapp"></i></a>
-      </div>
-    </div>
+    <p>Made with <strong>❤️ by Haikal Riyadh</strong> for Health</p>
+<footer class="social-footer">
+  <a href="https://wa.me/085210579025" target="_blank" class="social-link whatsapp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <a href="https://instagram.com/riyaaadh_r" target="_blank" class="social-link instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://github.com/HaikalRiyadh" target="_blank" class="social-link github">
+    <i class="fab fa-github"></i>
+  </a>
+</footer>
+
+
   </footer>
 
   <script src="script.js"></script>
