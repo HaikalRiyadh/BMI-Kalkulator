@@ -1,47 +1,76 @@
 function calculateBMI() {
-  const height = parseFloat(document.getElementById("height").value) / 100;
-  const weight = parseFloat(document.getElementById("weight").value);
-  const gender = document.getElementById("gender").value;
+  const heightInput = document.getElementById("height");
+  const weightInput = document.getElementById("weight");
+  const genderInput = document.getElementById("gender");
+
+  const height = parseFloat(heightInput.value) / 100;
+  const weight = parseFloat(weightInput.value);
+  const gender = genderInput.value;
+
   const resultCard = document.getElementById("result");
   const bmiValue = document.getElementById("bmiValue");
   const bmiCategory = document.getElementById("bmiCategory");
+  const bmiCategoryLabel = document.getElementById("bmiCategoryLabel");
 
-  if (!height || !weight || !gender) {
-    alert("Please enter valid height, weight, and gender.");
+  // Validasi input
+  const errors = [];
+  if (!heightInput.value || height <= 0) errors.push("Height");
+  if (!weightInput.value || weight <= 0) errors.push("Weight");
+  if (!gender) errors.push("Gender");
+
+  if (errors.length > 0) {
+    resultCard.className = "result-card error";
+    bmiValue.textContent = "Oops!";
+    bmiCategory.textContent = "Input tidak lengkap";
+    bmiCategoryLabel.textContent = `Lengkapi: ${errors.join(", ")}`;
+    resultCard.style.display = "block";
     return;
   }
 
-  const bmi = (weight / (height * height)).toFixed(1);
-  bmiValue.textContent = `Your BMI: ${bmi}`;
+  const bmi = weight / (height * height);
 
-  resultCard.className = "result-card"; // reset
-
-  // Default ranges
-  let underweight = 18.5;
+  // Rentang berdasarkan gender
+  let kurus = 18.5;
   let normal = 24.9;
 
-  // Adjust ranges based on gender
   if (gender === "male") {
-    underweight = 20.0;
+    kurus = 20.0;
     normal = 25.0;
   } else if (gender === "female") {
-    underweight = 19.0;
+    kurus = 19.0;
     normal = 24.0;
   }
 
-  if (bmi < underweight) {
-    bmiCategory.textContent = "Underweight";
-    resultCard.classList.add("underweight");
-  } else if (bmi >= underweight && bmi <= normal) {
-    bmiCategory.textContent = "Normal";
+  let category = "";
+  let label = "";
+  resultCard.className = "result-card"; // reset
+
+  if (bmi < kurus) {
+    category = "Kurus";
+    label = "Berat badan kamu di bawah normal. Perbanyak asupan nutrisi ya!";
+    resultCard.classList.add("kurus");
+  } else if (bmi >= kurus && bmi <= normal) {
+    category = "Normal";
+    label = "Berat badan kamu ideal. Pertahankan pola hidup sehat!";
     resultCard.classList.add("normal");
   } else if (bmi > normal && bmi <= 29.9) {
-    bmiCategory.textContent = "Overweight";
+    category = "Overweight";
+    label = "Berat badan kamu berlebih. Yuk mulai rutin berolahraga!";
     resultCard.classList.add("overweight");
   } else {
-    bmiCategory.textContent = "Obese";
+    category = "Obesitas";
+    label = "Berat badan kamu masuk kategori obesitas. Konsultasikan dengan ahli gizi ya!";
     resultCard.classList.add("obese");
   }
 
+  bmiValue.textContent = bmi.toFixed(1);
+  bmiCategory.textContent = category;
+  bmiCategoryLabel.textContent = label;
+
   resultCard.style.display = "block";
+
+  // Animasi ringan saat hasil muncul
+  resultCard.classList.remove("pulse");
+  void resultCard.offsetWidth; // restart animasi
+  resultCard.classList.add("pulse");
 }
