@@ -39,7 +39,7 @@ function calculateBMI() {
   } else if (gender === "female") {
     kurus = 19.0;
     normal = 24.0;
-  }
+  }gi
 
   let category = "";
   let label = "";
