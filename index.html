@@ -1,78 +1,270 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BMI Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Kalkulator BMI modern untuk mengecek Indeks Massa Tubuh, berat badan ideal, dan riwayat perhitungan.">
+  <title>Kalkulator BMI: Cek Berat Badan Ideal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div class="glow-extra"></div>
-
-  <div class="calculator-card">
-    <div class="header">
-      <div class="icon">💪</div>
-      <h1>BMI Calculator</h1>
-      <p>Check your Body Mass Index</p>
-    </div>
-
-    <div class="form-group" data-accent="blue">
-      <label for="height">Height (cm)</label>
-      <div class="input-wrapper">
-        <i class="fas fa-ruler-vertical input-icon"></i>
-        <input type="number" id="height" placeholder="Enter your height">
-      </div>
-    </div>
-
-    <div class="form-group" data-accent="pink">
-      <label for="weight">Weight (kg)</label>
-      <div class="input-wrapper">
-        <i class="fas fa-weight-hanging input-icon"></i>
-        <input type="number" id="weight" placeholder="Enter your weight">
-      </div>
-    </div>
-
-    <div class="form-group" data-accent="amber">
-      <label for="gender">Gender</label>
-      <div class="input-wrapper">
-        <i class="fas fa-venus-mars input-icon"></i>
-        <select id="gender">
-          <option value="">Select your gender</option>
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-        </select>
-      </div>
-    </div>
-
-    <button class="calculate-btn" onclick="calculateBMI()">Calculate BMI</button>
-
-    <div id="result" class="result-card">
-      <div class="bmi-value" id="bmiValue"></div>
-      <div id="bmiCategory"></div>
-      <div class="result-category-label" id="bmiCategoryLabel"></div>
-    </div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-mesh"></div>
+    <span class="orb orb-blue"></span>
+    <span class="orb orb-pink"></span>
+    <div class="ambient-status" data-status="kurus"></div>
+    <div class="ambient-status" data-status="normal"></div>
+    <div class="ambient-status" data-status="overweight"></div>
+    <div class="ambient-status" data-status="obese"></div>
+    <div class="noise-overlay"></div>
   </div>
 
-  <footer>
-    <p>Made with <strong>❤️ by Haikal Riyadh</strong> for Health</p>
-    <footer class="social-footer">
-      <a href="https://wa.me/085210579025" target="_blank" class="social-link whatsapp">
-        <i class="fab fa-whatsapp"></i>
-      </a>
-      <a href="https://instagram.com/riyaaadh_r" target="_blank" class="social-link instagram">
-        <i class="fab fa-instagram"></i>
-      </a>
-      <a href="https://github.com/HaikalRiyadh" target="_blank" class="social-link github">
-        <i class="fab fa-github"></i>
-      </a>
+  <main class="app-shell">
+    <!-- 1. Hero / Header -->
+    <header class="app-header">
+      <div class="brand-badge" aria-hidden="true">
+        <i class="fas fa-heart-pulse"></i>
+      </div>
+      <div class="header-text">
+        <h1>Kalkulator BMI</h1>
+        <p>Cek Indeks Massa Tubuh &amp; estimasi berat idealmu</p>
+      </div>
+    </header>
+
+    <!-- 2. Input & Aksi Utama -->
+    <section class="card calculator-card" aria-label="Form Perhitungan BMI">
+      <form id="bmiForm" novalidate>
+        <!-- Pilihan Gender Segmented -->
+        <div class="form-group" id="genderGroup">
+          <span class="field-label" id="genderLabel">Jenis Kelamin</span>
+          <div class="gender-grid" role="radiogroup" aria-labelledby="genderLabel">
+            <label class="gender-option">
+              <input type="radio" name="gender" value="male">
+              <span class="gender-pill">
+                <i class="fas fa-mars" aria-hidden="true"></i>
+                <span>Pria</span>
+              </span>
+            </label>
+            <label class="gender-option">
+              <input type="radio" name="gender" value="female">
+              <span class="gender-pill">
+                <i class="fas fa-venus" aria-hidden="true"></i>
+                <span>Wanita</span>
+              </span>
+            </label>
+          </div>
+          <p class="field-error" id="genderError" role="alert"></p>
+        </div>
+
+        <!-- Input Tinggi & Berat -->
+        <div class="metrics-stack">
+          <div class="form-group" id="heightGroup" data-accent="blue">
+            <div class="label-row">
+              <label class="field-label" for="height">Tinggi Badan</label>
+              <span class="field-hint">50–260 cm</span>
+            </div>
+            <div class="input-wrapper">
+              <button type="button" class="stepper-btn" data-step-target="height" data-step-delta="-1" aria-label="Kurangi tinggi badan 1 cm">
+                <i class="fas fa-minus" aria-hidden="true"></i>
+              </button>
+              <div class="input-core">
+                <input
+                  type="number"
+                  id="height"
+                  inputmode="decimal"
+                  min="50"
+                  max="260"
+                  step="0.5"
+                  placeholder="170"
+                  aria-describedby="heightError"
+                >
+                <span class="unit-badge">cm</span>
+              </div>
+              <button type="button" class="stepper-btn" data-step-target="height" data-step-delta="1" aria-label="Tambah tinggi badan 1 cm">
+                <i class="fas fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="field-error" id="heightError" role="alert"></p>
+          </div>
+
+          <div class="form-group" id="weightGroup" data-accent="pink">
+            <div class="label-row">
+              <label class="field-label" for="weight">Berat Badan</label>
+              <span class="field-hint">10–400 kg</span>
+            </div>
+            <div class="input-wrapper">
+              <button type="button" class="stepper-btn" data-step-target="weight" data-step-delta="-1" aria-label="Kurangi berat badan 1 kg">
+                <i class="fas fa-minus" aria-hidden="true"></i>
+              </button>
+              <div class="input-core">
+                <input
+                  type="number"
+                  id="weight"
+                  inputmode="decimal"
+                  min="10"
+                  max="400"
+                  step="0.5"
+                  placeholder="65"
+                  aria-describedby="weightError"
+                >
+                <span class="unit-badge">kg</span>
+              </div>
+              <button type="button" class="stepper-btn" data-step-target="weight" data-step-delta="1" aria-label="Tambah berat badan 1 kg">
+                <i class="fas fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="field-error" id="weightError" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-calculator" aria-hidden="true"></i>
+            <span>Hitung BMI</span>
+          </button>
+          <button type="button" id="resetBtn" class="btn-secondary" aria-label="Reset form" title="Reset">
+            <i class="fas fa-rotate-left" aria-hidden="true"></i>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Hasil & Visualisasi Skala BMI (3D ContainerScroll Reveal) -->
+    <section id="result" class="result-3d-stage" aria-live="polite" hidden>
+      <div class="result-3d-header">
+        <span class="result-eyebrow">Hasil Perhitungan BMI</span>
+        <h2 class="result-headline" id="resultHeadline">Ringkasan Kondisi Tubuh</h2>
+      </div>
+
+      <div class="result-3d-frame">
+        <div class="card result-card result-3d-surface" id="resultSurface">
+          <div class="result-top">
+            <span class="category-badge" id="bmiCategory">Normal</span>
+            <span class="gender-tag" id="bmiGenderTag">Standar Pria</span>
+          </div>
+
+          <div class="bmi-hero">
+            <span class="bmi-value" id="bmiValue">0.0</span>
+            <span class="bmi-unit">kg/m²</span>
+          </div>
+
+          <!-- Visual BMI Scale Gauge -->
+          <div class="bmi-gauge" aria-hidden="true">
+            <div class="gauge-track">
+              <span class="gauge-segment seg-kurus"></span>
+              <span class="gauge-segment seg-normal"></span>
+              <span class="gauge-segment seg-overweight"></span>
+              <span class="gauge-segment seg-obese"></span>
+              <span class="gauge-marker" id="bmiMarker"></span>
+            </div>
+            <div class="gauge-ticks">
+              <span>12</span>
+              <span id="tickUnderweight">18.5</span>
+              <span id="tickNormal">24.9</span>
+              <span id="tickOverweight">30.0</span>
+              <span>40+</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-label">Rentang Ideal</span>
+              <strong class="kpi-value" id="idealWeightValue">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Selisih Target</span>
+              <strong class="kpi-value" id="weightDeltaValue">-</strong>
+            </div>
+          </div>
+
+          <p class="result-advice" id="bmiCategoryLabel"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Informasi Pendukung: Panduan & Riwayat -->
+    <section class="card support-card" aria-label="Panduan dan Riwayat BMI">
+      <div class="support-block">
+        <div class="section-head">
+          <h2>Kategori BMI</h2>
+          <span class="section-note">Menyesuaikan gender</span>
+        </div>
+        <ul class="legend-list">
+          <li class="legend-row">
+            <span class="legend-dot kurus"></span>
+            <span class="legend-name">Kurus</span>
+            <span class="legend-range" id="legendKurus">&lt; 18.5</span>
+          </li>
+          <li class="legend-row">
+            <span class="legend-dot normal"></span>
+            <span class="legend-name">Normal (Ideal)</span>
+            <span class="legend-range" id="legendNormal">18.5 – 24.9</span>
+          </li>
+          <li class="legend-row">
+            <span class="legend-dot overweight"></span>
+            <span class="legend-name">Overweight</span>
+            <span class="legend-range" id="legendOverweight">25.0 – 29.9</span>
+          </li>
+          <li class="legend-row">
+            <span class="legend-dot obese"></span>
+            <span class="legend-name">Obesitas</span>
+            <span class="legend-range" id="legendObese">≥ 30.0</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="support-block">
+        <div class="section-head">
+          <h2>Riwayat Terakhir</h2>
+          <button type="button" id="clearHistoryBtn" class="text-btn" hidden>Hapus</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. Footer -->
+    <footer class="app-footer">
+      <p>Dibuat dengan ❤️ oleh <strong>Haikal Riyadh</strong> untuk Kesehatan</p>
+      <div class="social-footer">
+        <a
+          href="https://wa.me/6285210579025"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link whatsapp"
+          aria-label="WhatsApp Haikal Riyadh"
+        >
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <a
+          href="https://instagram.com/riyaaadh_r"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link instagram"
+          aria-label="Instagram Haikal Riyadh"
+        >
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a
+          href="https://github.com/HaikalRiyadh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link github"
+          aria-label="GitHub Haikal Riyadh"
+        >
+          <i class="fab fa-github" aria-hidden="true"></i>
+        </a>
+      </div>
     </footer>
-  </footer>
+  </main>
 
   <script src="script.js"></script>
 </body>
